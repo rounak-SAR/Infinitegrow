@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InfiniteGrow Club — Coming Soon</title>
+  <link rel="icon" href="icon.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #070b19;
+      --card-bg: rgba(13, 20, 53, 0.45);
+      --border: rgba(245, 197, 24, 0.2);
+      --gold: #f5c518;
+      --gold-glow: rgba(245, 197, 24, 0.35);
+      --emerald: #00c48c;
+      --text: #f0f2f5;
+      --text-muted: #8c9bb5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Dynamic glowing backdrops */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(140px);
+      z-index: 1;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+    .orb-1 {
+      width: 400px;
+      height: 400px;
+      background: var(--gold-glow);
+      top: -10%;
+      left: -10%;
+      animation: float-slow 15s infinite alternate ease-in-out;
+    }
+    .orb-2 {
+      width: 450px;
+      height: 450px;
+      background: rgba(0, 196, 140, 0.2);
+      bottom: -15%;
+      right: -10%;
+      animation: float-slow 12s infinite alternate-reverse ease-in-out;
+    }
+
+    @keyframes float-slow {
+      0% { transform: translateY(0px) scale(1); }
+      100% { transform: translateY(40px) scale(1.1); }
+    }
+
+    /* Container */
+    .wrapper {
+      width: 100%;
+      max-width: 1200px;
+      padding: 40px 24px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      flex-grow: 1;
+    }
+
+    /* Header */
+    header {
+      margin-bottom: 50px;
+      animation: fadeInDown 1s ease-out;
+    }
+    .logo {
+      max-height: 70px;
+      width: auto;
+      filter: drop-shadow(0 0 15px rgba(245, 197, 24, 0.2));
+    }
+
+    /* Main Box */
+    .main-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 60px 40px;
+      max-width: 680px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      position: relative;
+      overflow: hidden;
+      animation: scaleUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .main-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -150%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(
+        to right, 
+        rgba(255,255,255,0) 0%, 
+        rgba(255,255,255,0.03) 50%, 
+        rgba(255,255,255,0) 100%
+      );
+      transform: skewX(-25deg);
+      transition: 0.75s;
+    }
+    .main-card:hover::before {
+      left: 150%;
+      transition: 0.75s;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(245, 197, 24, 0.1);
+      border: 1px solid rgba(245, 197, 24, 0.25);
+      color: var(--gold);
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      animation: pulse 2s infinite;
+    }
+
+    h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+    h1 span {
+      background: linear-gradient(135deg, var(--gold), #ffd845);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p.subtitle {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 35px;
+      max-width: 540px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Live Ticker Style Placeholder for Crypto/Stocks */
+    .ticker {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+    .ticker-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+    }
+    .ticker-item .val {
+      font-weight: 600;
+    }
+    .ticker-item .up {
+      color: var(--emerald);
+    }
+
+    /* Progress bar */
+    .progress-container {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      height: 8px;
+      border-radius: 10px;
+      margin-bottom: 40px;
+      overflow: hidden;
+      position: relative;
+    }
+    .progress-bar {
+      width: 85%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--emerald));
+      border-radius: 10px;
+      position: relative;
+    }
+
+    /* Notification / Form */
+    .notify-form {
+      display: flex;
+      gap: 12px;
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .notify-form input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 14px 20px;
+      color: #fff;
+      font-size: 0.95rem;
+      transition: all 0.3s;
+    }
+    .notify-form input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 15px rgba(245, 197, 24, 0.1);
+    }
+    .notify-form button {
+      background: var(--gold);
+      color: #070b19;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 28px;
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .notify-form button:hover {
+      background: #ffd845;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(245, 197, 24, 0.3);
+    }
+
+    /* Footer */
+    footer {
+      width: 100%;
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      z-index: 10;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    /* Animations */
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scaleUp {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      h1 { font-size: 2.2rem; }
+      .main-card { padding: 40px 20px; }
+      .notify-form { flex-direction: column; }
+      .notify-form button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div class="wrapper">
+    <header>
+      <img src="logo.png" alt="InfiniteGrow Logo" class="logo">
+    </header>
+
+    <main class="main-card">
+      <div class="badge">🚀 Coming Soon</div>
+      
+      <h1>Next-Gen <span>Trading & Crypto</span> Club</h1>
+      
+      <p class="subtitle">
+        We are building a premium stock, cryptocurrency, and high-frequency trading investment environment. Empowered by our mathematical 1:1 binary matching system.
+      </p>
+
+      <div class="ticker">
+        <div class="ticker-item">
+          <span>BTC/USDT</span>
+          <span class="val up">▲ +4.2%</span>
+        </div>
+        <div class="ticker-item">
+          <span>SPX 500</span>
+          <span class="val up">▲ +1.8%</span>
+        </div>
+        <div class="ticker-item">
+          <span>Binary Engine</span>
+          <span class="val" style="color: var(--gold);">Active ✓</span>
+        </div>
+      </div>
+
+      <div class="progress-container">
+        <div class="progress-bar"></div>
+      </div>
+
+      <form class="notify-form" onsubmit="event.preventDefault(); alert('Thank you! We will notify you once we go live.');">
+        <input type="email" placeholder="Enter your email to get early access" required>
+        <button type="submit">Notify Me</button>
+      </form>
+    </main>
+  </div>
+
+  <footer>
+    <p>© 2026 InfiniteGrow Club. Premium Trading & Financial Systems. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>

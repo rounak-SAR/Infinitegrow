@@ -1,0 +1,11 @@
+/node_modules/
+/vendor/
+/assets/uploads/
+.env
+/.vscode/
+.DS_Store
+error_log
+
+*.mp4
+*.sql
+*.zip

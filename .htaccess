@@ -1,0 +1,33 @@
+# Infinity Growth Club - URL Rewriting
+# Hides .php extension and enables clean URLs
+Options -MultiViews -Indexes
+
+RewriteEngine On
+RewriteBase /Infinitegrow/
+
+# Remove .php from URLs
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.*)$ $1.php [L,QSA]
+
+# Redirect .php URLs to clean URLs
+RewriteCond %{ENV:REDIRECT_STATUS} ^$
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /+(.+)\.php[\s?] [NC]
+RewriteRule ^(.*)\.php$ /Infinitegrow/$1 [R=301,L,QSA]
+
+# Force HTTPS (enable on production)
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Security headers
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Block direct access to sensitive files
+<FilesMatch "^(db\.php|auth\.php|functions\.php)$">
+  Order Deny,Allow
+  Deny from all
+</FilesMatch>
